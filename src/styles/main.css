@@ -712,14 +712,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-credit {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   min-height: 44px;
   text-decoration: none;
   color: var(--muted-on-dark);
   transition: color 0.2s ease;
 }
 .footer-credit img {
-  width: 18px;
+  width: 24px;
   height: auto;
   /* Logo je taman: brightness(0) + invert(1) daje čisto bijel znak */
   filter: brightness(0) invert(1);

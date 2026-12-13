@@ -244,7 +244,7 @@ export function footerHTML(settings) {
       </div>
       <a class="footer-credit" href="https://avision.digital" target="_blank" rel="noopener">
         <span>Dizajnirao i izradio – <strong>Avision Digital</strong></span>
-        <img src="/img/avstudio-logo.webp" alt="Avision Digital logo" width="18" height="15" loading="lazy" />
+        <img src="/img/avstudio-logo.webp" alt="Avision Digital logo" width="24" height="20" loading="lazy" />
       </a>
     </div>`;
 }
