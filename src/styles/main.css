@@ -9,6 +9,8 @@
   --red-deep: #8e0b10;
   --red-glow: rgba(215, 20, 26, 0.35);
   --red-soft: rgba(215, 20, 26, 0.1);
+  /* Crvena za sitan tekst na tamnoj pozadini (kontrast WCAG AA ≥ 4,5:1) */
+  --red-on-dark: #f24449;
 
   --asphalt-950: #0f1013;
   --asphalt-900: #16171b;
@@ -173,6 +175,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-radius: 2px;
 }
 .section--red .eyebrow { color: #fff; }
+.section--dark .eyebrow, .section--darker .eyebrow, .page-hero .eyebrow,
+.section--dark .link-arrow, .section--darker .link-arrow { color: var(--red-on-dark); }
 
 .section-title {
   font-family: var(--font-display);
@@ -707,7 +711,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-legal { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
 .footer-sep { width: 1px; height: 14px; background: currentColor; opacity: 0.45; }
 .footer-admin { margin-left: 8px; }
-.footer-admin { opacity: 0.6; text-decoration: none; transition: opacity 0.2s ease; }
+.footer-admin { opacity: 0.7; text-decoration: none; transition: opacity 0.2s ease; }
 .footer-admin:hover { opacity: 1; }
 .footer-credit {
   display: inline-flex;
