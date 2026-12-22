@@ -26,6 +26,7 @@ const PAGES = {
   index: { path: '/', priority: '1.0' },
   testovi: { path: '/testovi', priority: '0.9' },
   ispiti: { path: '/ispiti', priority: '0.8' },
+  'politika-privatnosti': { path: '/politika-privatnosti', priority: '0.3' },
 };
 const OG_IMAGE = { path: '/img/og-image.jpg', width: 1200, height: 630, alt: 'Auto autoškole Edukacija – Drobo na cesti u zalazak sunca, Travnik: Edukacija. Kandidat. Sigurnost.' };
 
@@ -135,6 +136,7 @@ function renderPage(page, html, siteUrl, c, questions) {
   // Tekstovi iz postavki (admin) i brojevi pitanja
   out = out.replace(/(data-setting="(\w+)"[^>]*>)([^<]*)(<)/g, (m, open, key, text, lt) => `${open}${s[key] ? esc(s[key]) : text}${lt}`);
   out = out.replace(/(<a [^>]*data-phone-link[^>]*href=")[^"]*(")/, `$1${esc(telHref(s.phone))}$2`);
+  out = out.replace(/(<a [^>]*data-email-link[^>]*href=")[^"]*(")/g, `$1mailto:${esc(s.email)}$2`);
   if (s.announcement) {
     out = out.replace('<a class="hero-announce" id="announcement" href="#upis" hidden></a>',
       `<a class="hero-announce" id="announcement" href="#upis">${announcementHTML(s.announcement)}</a>`);

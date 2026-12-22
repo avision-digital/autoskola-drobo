@@ -240,6 +240,7 @@ export function footerHTML(settings) {
         <span>© ${new Date().getFullYear()} Edukacija – Drobo d.o.o. Travnik</span>
         <span class="footer-sep" aria-hidden="true"></span>
         <span>Sva prava zadržana.</span>
+        <a href="/politika-privatnosti" class="footer-privacy">Politika privatnosti</a>
         <a href="/admin" class="footer-admin">Administracija</a>
       </div>
       <a class="footer-credit" href="https://avision.digital" target="_blank" rel="noopener">

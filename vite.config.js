@@ -18,6 +18,7 @@ export default defineConfig({
         main: page('index.html'),
         testovi: page('testovi.html'),
         ispiti: page('ispiti.html'),
+        'politika-privatnosti': page('politika-privatnosti.html'),
         admin: page('admin.html'),
       },
     },
