@@ -733,14 +733,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding-bottom: 2px;
   transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.footer-credit img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.footer-credit img { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .footer-credit:hover { color: #fff; }
 .footer-credit:hover strong,
 .footer-credit:focus-visible strong { background-size: 100% 2px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .footer-credit:hover strong { transform: translateY(-3px); }
-  /* Logo se na hover okrene jednom u krug ulijevo (suprotno kazaljci) */
-  .footer-credit:hover img { transform: translateY(-3px) rotate(-360deg); }
+  .footer-credit:hover img { transform: translateY(-3px) rotate(-30deg); }
 }
 
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
