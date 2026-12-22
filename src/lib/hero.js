@@ -181,11 +181,22 @@ export function createFramePlayer(canvas, { preloadAll = true } = {}) {
     pump();
   }
 
+  // Ostali kadrovi tek kad posjetilac počne skrolati ili dirati stranicu: ko samo pogleda
+  // vrh ili ode na drugu stranicu ne preuzima ~4 MB kadrova (saobraćaj i trošak hostinga)
+  const INTENT = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+  let started = false;
+  const startLoading = () => {
+    if (started) return;
+    started = true;
+    INTENT.forEach((type) => window.removeEventListener(type, startLoading));
+    loadAll();
+  };
+
   load(first).then(() => {
     if (!preloadAll) return;
-    // Ostali kadrovi nakon što se stranica učita, da ne usporavaju prvi prikaz
-    if (document.readyState === 'complete') setTimeout(loadAll, 200);
-    else window.addEventListener('load', () => setTimeout(loadAll, 200), { once: true });
+    // Stranica otvorena već skrolana (povratak, osvježavanje) odmah učitava ostale kadrove
+    if (window.scrollY > 0) startLoading();
+    else INTENT.forEach((type) => window.addEventListener(type, startLoading, { passive: true }));
   });
 
   function nearest(i) {
