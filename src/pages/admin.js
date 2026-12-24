@@ -128,6 +128,13 @@ const SETTINGS_FIELDS = [
   { group: 'Nakon prijave za upis' },
   { key: 'requiredDocs', label: 'Potrebna dokumentacija (jedna stavka po redu)', type: 'lines' },
   { key: 'docsNote', label: 'Napomena uz dokumentaciju', type: 'textarea' },
+  { group: 'Politika privatnosti' },
+  { key: 'legalName', label: 'Pravni naziv firme', type: 'text', hint: 'Kako je upisano u sudski registar, npr. „EDUKACIJA – Drobo“ d.o.o. Travnik. Adresa, telefon i e-mail se uzimaju iz dijela Kontakt.' },
+  { key: 'jib', label: 'JIB', type: 'text' },
+  { key: 'hostingProvider', label: 'Hosting stranice', type: 'text', hint: 'Firma na čijim serverima je stranica, npr. Vercel Inc. (SAD).' },
+  { key: 'retentionEnrollments', label: 'Rok čuvanja prijava za upis (nakon obuke ili odustajanja)', type: 'text', placeholder: '12 mjeseci' },
+  { key: 'retentionMessages', label: 'Rok čuvanja poruka (od odgovora)', type: 'text', placeholder: '12 mjeseci' },
+  { key: 'privacyUpdated', label: 'Datum posljednje izmjene politike', type: 'date', hint: 'Promijenite ga kad god izmijenite podatke u ovoj grupi.' },
   { group: 'Online testovi' },
   { key: 'passPercent', label: 'Prag za prolaz (%) · 90% = 108 od 120 bodova', type: 'number', min: 1, max: 100 },
   { key: 'testTheory', label: 'Broj pitanja teorije u testu', type: 'number', min: 1, max: 60 },
@@ -758,6 +765,7 @@ async function renderSettings() {
       <div class="sticky-save"><button class="btn btn-primary" type="submit">Sačuvaj postavke</button></div>
     </form>`;
   const form = main.querySelector('#settings-form');
+  initDatePickers(form);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = {};

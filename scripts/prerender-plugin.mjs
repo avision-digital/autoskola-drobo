@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT_CONFIG } from '../src/lib/firebase-config.js';
 import { DEFAULT_SETTINGS, DEFAULTS, sortList, todayISO } from '../src/lib/defaults.js';
-import { headerHTML, footerHTML, icon, esc, telHref } from '../src/lib/ui.js';
+import { headerHTML, footerHTML, icon, esc, telHref, formatDate } from '../src/lib/ui.js';
 import {
   announcementHTML, servicesHTML, categoriesHTML, scheduleHTML, examPreviewHTML, faqHTML, contactCardsHTML,
   mapEmbedSrc, categoryOptionsHTML, examListHTML, examCategoryOptionsHTML, quizHubHTML,
@@ -135,6 +135,8 @@ function renderPage(page, html, siteUrl, c, questions) {
 
   // Tekstovi iz postavki (admin) i brojevi pitanja
   out = out.replace(/(data-setting="(\w+)"[^>]*>)([^<]*)(<)/g, (m, open, key, text, lt) => `${open}${s[key] ? esc(s[key]) : text}${lt}`);
+  // Datumi iz postavki (GGGG-MM-DD): datetime atribut + čitljiv datum
+  out = out.replace(/(<time data-setting-date="(\w+)" datetime=")[^"]*(">)[^<]*(<)/g, (m, a, key, b, lt) => (s[key] ? `${a}${esc(s[key])}${b}${esc(formatDate(s[key], { weekday: false }))}${lt}` : m));
   out = out.replace(/(<a [^>]*data-phone-link[^>]*href=")[^"]*(")/, `$1${esc(telHref(s.phone))}$2`);
   out = out.replace(/(<a [^>]*data-email-link[^>]*href=")[^"]*(")/g, `$1mailto:${esc(s.email)}$2`);
   if (s.announcement) {

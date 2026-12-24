@@ -732,8 +732,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-admin { opacity: 0.7; text-decoration: none; transition: opacity 0.2s ease; }
 .footer-admin:hover { opacity: 1; }
 /* Puna boja teksta podnožja (kontrast WCAG AA), podvlačenje na hover */
-.footer-privacy { margin-left: 8px; text-decoration: none; text-underline-offset: 3px; }
-.footer-privacy:hover { text-decoration: underline; color: #fff; }
+.footer-privacy {
+  margin-left: 8px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease, text-decoration-color 0.25s ease;
+}
+.footer-privacy:hover { color: #fff; text-decoration-color: currentColor; }
 .footer-credit {
   display: inline-flex;
   align-items: center;
@@ -764,7 +770,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-credit:focus-visible strong { background-size: 100% 2px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .footer-credit:hover strong { transform: translateY(-3px); }
-  .footer-credit:hover img { transform: translateY(-3px) rotate(-30deg); }
+  .footer-credit:hover img { transform: translateY(-3px) rotate(-15deg); }
 }
 
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }

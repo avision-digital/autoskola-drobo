@@ -25,6 +25,13 @@ export const DEFAULT_SETTINGS = {
   testTheory: 20,
   testSigns: 10,
   testIntersections: 10,
+  // Politika privatnosti (/politika-privatnosti): ključni podaci se mijenjaju u administraciji
+  legalName: '„EDUKACIJA – Drobo“ d.o.o. Travnik',
+  jib: '4236584020006',
+  hostingProvider: 'Vercel Inc. (SAD)',
+  retentionEnrollments: '12 mjeseci',
+  retentionMessages: '12 mjeseci',
+  privacyUpdated: '2026-12-23',
 };
 
 export const DEFAULTS = {
