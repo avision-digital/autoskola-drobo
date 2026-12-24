@@ -765,7 +765,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .footer-credit img { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-.footer-credit:hover { color: #fff; }
 .footer-credit:hover strong,
 .footer-credit:focus-visible strong { background-size: 100% 2px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
