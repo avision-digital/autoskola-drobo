@@ -770,7 +770,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-credit:focus-visible strong { background-size: 100% 2px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .footer-credit:hover strong { transform: translateY(-3px); }
-  .footer-credit:hover img { transform: translateY(-3px) rotate(-10deg); }
+  .footer-credit:hover img { transform: translateY(-3px) rotate(-10deg) scale(1.15); }
 }
 
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
